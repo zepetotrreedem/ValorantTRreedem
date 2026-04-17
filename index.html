@@ -1,0 +1,109 @@
+```html
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Bedava VP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0f1923;
+            color: #ece8e1;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .valorant-card {
+            background-color: #1f2326;
+            border-top: 4px solid #ff4655;
+            padding: 2rem;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .v-button {
+            background-color: #ff4655;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+        .v-button:hover {
+            background-color: #e33e4a;
+        }
+        .v-input {
+            background-color: #333;
+            border: 1px solid #444;
+            color: white;
+            padding: 0.75rem;
+            width: 100%;
+            margin-top: 0.5rem;
+            outline: none;
+        }
+        .v-input:focus {
+            border-color: #ff4655;
+        }
+        #joke-screen {
+            display: none;
+        }
+        .middle-finger {
+            font-size: 5rem;
+            margin: 1rem 0;
+        }
+        .result-text {
+            font-weight: bold;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="main-card" class="valorant-card">
+        <div id="input-screen">
+            <h1 class="text-2xl font-bold mb-4 uppercase tracking-widest">VP GENERATOR</h1>
+            <p class="mb-4 text-gray-400">Anında 280 VP kazanmak istiyorsan Riot ID'ni yaz ve gönder!</p>
+            <input type="text" id="username" class="v-input" placeholder="Riot ID (Örn: User#TR1)">
+            <button onclick="trollUser()" class="v-button">GÖNDER VE VP AL</button>
+        </div>
+
+        <div id="joke-screen">
+            <div class="middle-finger">🖕</div>
+            <p id="troll-msg" class="result-text text-red-500"></p>
+            <button onclick="location.reload()" class="v-button mt-4 text-xs">KAPAT</button>
+        </div>
+    </div>
+
+    <script>
+        function trollUser() {
+            const user = document.getElementById('username').value.trim();
+            if (!user) {
+                alert("Önce kullanıcı adını yazman lazım knk!");
+                return;
+            }
+
+            // Ekranları değiştir
+            document.getElementById('input-screen').style.display = 'none';
+            document.getElementById('joke-screen').style.display = 'block';
+            
+            // Mesajı yazdır
+            document.getElementById('troll-msg').innerText = 
+                "Bu devirde kimse birbirine bokunu vermiyo, sen beleş 280 VP mi alcan? Bok bekle siktirgit!";
+        }
+    </script>
+</body>
+</html>
+
+```
